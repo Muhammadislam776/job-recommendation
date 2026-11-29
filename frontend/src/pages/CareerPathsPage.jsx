@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import toast from 'react-hot-toast';
+import WorkflowFlowBar from '../components/WorkflowFlowBar';
 import {
   Sparkles,
   TrendingUp,
@@ -11,7 +12,8 @@ import {
   Briefcase,
   Compass,
   Layers,
-  Award
+  Award,
+  Target
 } from 'lucide-react';
 
 const CareerPathsPage = () => {
@@ -41,6 +43,7 @@ const CareerPathsPage = () => {
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse max-w-5xl mx-auto">
+        <div className="h-16 bg-slate-200/70 rounded-2xl"></div>
         <div className="h-28 bg-slate-200/80 rounded-3xl"></div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[...Array(4)].map((_, i) => (
@@ -53,13 +56,16 @@ const CareerPathsPage = () => {
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
+      {/* Workflow Navigation */}
+      <WorkflowFlowBar currentStep="career" />
+
       {/* Header */}
       <div>
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold mb-2">
-          <Sparkles size={14} />
+        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-2 border border-indigo-200">
+          <Sparkles size={14} className="text-indigo-600" />
           <span>Intelligent Career Pathway Mapping</span>
         </div>
-        <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
           Recommended Career Roles
         </h1>
         <p className="text-slate-600 text-sm mt-1">
@@ -69,10 +75,13 @@ const CareerPathsPage = () => {
       </div>
 
       {/* User Skills evaluated pills */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold text-slate-700 mr-2">Skills Evaluated:</span>
+      <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-slate-700 mr-2">Skills Profile Evaluated:</span>
         {userSkills.map((s) => (
-          <span key={s} className="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">
+          <span
+            key={s}
+            className="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold border border-slate-200/60 capitalize"
+          >
             {s}
           </span>
         ))}
@@ -83,75 +92,82 @@ const CareerPathsPage = () => {
         {careers.map((career) => (
           <div
             key={career.title}
-            className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-2xs hover:shadow-md hover:border-brand-300 transition flex flex-col justify-between"
+            className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-2xs hover:shadow-xl hover:border-indigo-300 transition-all duration-300 flex flex-col justify-between group"
           >
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200 px-3 py-1 rounded-full">
+              <div className="flex items-center justify-between mb-3.5">
+                <span className="text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1 rounded-full">
                   {career.category}
                 </span>
-                <span className="text-sm font-black text-brand-700">
+                <span className="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
                   {career.match_percentage}% Foundation Match
                 </span>
               </div>
 
-              <h3 className="text-lg font-bold text-slate-900 leading-snug">{career.title}</h3>
-              <p className="text-xs text-slate-600 mt-1">{career.description}</p>
+              <h3 className="text-lg font-black text-slate-900 leading-snug group-hover:text-indigo-600 transition">
+                {career.title}
+              </h3>
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed">{career.description}</p>
 
-              {/* Progress bar */}
-              <div className="mt-4 mb-4">
-                <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                  <div
-                    className="bg-gradient-to-r from-brand-600 to-emerald-500 h-full rounded-full transition-all duration-700"
-                    style={{ width: `${career.match_percentage}%` }}
-                  ></div>
-                </div>
+              {/* Reason */}
+              <div className="mt-3.5 p-3 rounded-2xl bg-indigo-50/50 border border-indigo-100/80 text-xs text-indigo-950">
+                <span className="font-bold block mb-0.5 text-indigo-900">Why this role is suggested:</span>
+                <p className="text-[11px] leading-relaxed text-indigo-800">{career.reason}</p>
               </div>
 
-              {/* Explanation Box */}
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs text-slate-700 leading-relaxed">
-                <span className="font-bold text-slate-900 block mb-0.5">Why this role is recommended:</span>
-                {career.explanation}
-              </div>
-
-              {/* Matched skills */}
-              <div className="mt-4">
-                <span className="text-[11px] font-bold text-slate-700 block mb-1">
-                  Matched Foundation Skills:
-                </span>
-                <div className="flex flex-wrap gap-1">
-                  {career.matched_skills.map((s) => (
-                    <span key={s} className="px-2 py-0.5 text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-medium">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Missing leap skills */}
-              {career.missing_skills.length > 0 && (
-                <div className="mt-3">
-                  <span className="text-[11px] font-bold text-slate-700 block mb-1">
-                    Next Leap Skills to Acquire:
+              {/* Matched vs Needed Skills */}
+              <div className="mt-4 space-y-2">
+                <div>
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                    Your Foundation Skills:
                   </span>
                   <div className="flex flex-wrap gap-1">
-                    {career.missing_skills.map((s) => (
-                      <span key={s} className="px-2 py-0.5 text-[11px] bg-amber-50 text-amber-800 border border-amber-200 rounded font-medium">
+                    {career.matched_skills?.map((s) => (
+                      <span
+                        key={s}
+                        className="px-2 py-0.5 text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 rounded font-semibold"
+                      >
                         {s}
                       </span>
                     ))}
                   </div>
                 </div>
-              )}
+
+                {career.recommended_skills_to_learn?.length > 0 && (
+                  <div>
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                      Recommended to Learn:
+                    </span>
+                    <div className="flex flex-wrap gap-1">
+                      {career.recommended_skills_to_learn.map((s) => (
+                        <span
+                          key={s}
+                          className="px-2 py-0.5 text-[10px] bg-amber-50 text-amber-800 border border-amber-200 rounded font-semibold"
+                        >
+                          +{s}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
+            {/* Bottom Link to search jobs */}
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
               <Link
                 to={`/recommendations?search=${encodeURIComponent(career.title)}`}
-                className="text-xs font-bold text-brand-600 hover:text-brand-700 flex items-center space-x-1"
+                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center space-x-1"
               >
                 <span>Find {career.title} Jobs</span>
                 <ArrowRight size={14} />
+              </Link>
+
+              <Link
+                to="/learning-roadmap"
+                className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 transition"
+              >
+                View Roadmap
               </Link>
             </div>
           </div>

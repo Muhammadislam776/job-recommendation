@@ -27,7 +27,8 @@ wheels/
 *.sqlite
 *.sqlite3
 *.db
-backend/uploads/*.pdf
+backend/uploads/*
+!backend/uploads/.gitkeep
 backend/smart_jobs.db
 backend/ml/saved_models/*.pkl
 

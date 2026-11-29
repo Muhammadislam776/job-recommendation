@@ -49,25 +49,26 @@ def seed_database():
         if not profile:
             profile = UserProfile(
                 user_id=candidate.id,
-                education='B.S. Computer Science - Stanford University',
+                education='B.S. Computer Science - NUST Islamabad',
                 degree='Bachelor of Science in Computer Science',
-                university='Stanford University',
-                experience='3 years of work experience developing machine learning models and backend APIs.',
+                university='National University of Sciences and Technology (NUST)',
+                experience='3 years of professional experience developing machine learning models, statistical analysis, and Python microservices.',
                 technical_skills=", ".join(candidate_skills),
-                soft_skills='Problem Solving, Team Collaboration, Agile Delivery',
-                preferred_category='Data Science',
-                preferred_location='Remote, US',
-                certifications='AWS Certified Cloud Practitioner',
-                projects='Engineered an automated job recommendation engine with TF-IDF cosine similarity.'
+                soft_skills='Problem Solving, Critical Thinking, Teamwork, Communication',
+                preferred_category='Data Scientist',
+                preferred_location='Lahore, Punjab',
+                certifications='Google Data Analytics Professional Certificate; AWS Certified Machine Learning',
+                projects='Smart Job Recommendation & Skill Gap Analyzer with TF-IDF and Cosine Similarity.'
             )
             db.session.add(profile)
         else:
             profile.degree = 'Bachelor of Science in Computer Science'
-            profile.university = 'Stanford University'
-            profile.education = 'B.S. Computer Science - Stanford University'
-            profile.experience = '3 years of work experience developing machine learning models and backend APIs.'
+            profile.university = 'National University of Sciences and Technology (NUST)'
+            profile.education = 'B.S. Computer Science - NUST Islamabad'
+            profile.experience = '3 years of professional experience developing machine learning models, statistical analysis, and Python microservices.'
             profile.technical_skills = ", ".join(candidate_skills)
-            profile.preferred_category = 'Data Science'
+            profile.preferred_category = 'Data Scientist'
+            profile.preferred_location = 'Lahore, Punjab'
             profile.preferred_location = 'Remote, US'
             profile.certifications = 'AWS Certified Cloud Practitioner'
             profile.projects = 'Engineered an automated job recommendation engine with TF-IDF cosine similarity.'

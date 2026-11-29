@@ -121,13 +121,59 @@ class JobDataPreprocessor:
         """
         Load dataset, drop duplicates, handle missing values,
         clean text, normalize skills, and build unified feature text.
+        Supports both legacy column names and the new real dataset column names.
         """
         path = csv_path or self.csv_path
         if not path:
             raise ValueError("No CSV file path provided for data loading.")
 
         df = pd.read_csv(path)
-        
+
+        # ── Column remapping for real dataset ─────────────────────────────────
+        # Real CSV columns: job_id, job_title, role_family, company, city,
+        # province, job_type, experience_required_years, education_required,
+        # salary_min_pkr, salary_max_pkr, required_skills, preferred_skills,
+        # posted_date, deadline, description
+        col_map = {
+            'job_title':                 'title',
+            'role_family':               'category',
+            'city':                      '_city',
+            'province':                  '_province',
+            'job_type':                  'employment_type',
+            'experience_required_years': '_exp_years',
+            'salary_min_pkr':            '_sal_min',
+            'salary_max_pkr':            '_sal_max',
+        }
+        df.rename(columns={k: v for k, v in col_map.items() if k in df.columns}, inplace=True)
+
+        # Build location from city + province if separate
+        if '_city' in df.columns and 'location' not in df.columns:
+            df['location'] = df['_city'].fillna('') + ', ' + df['_province'].fillna('')
+            df['location'] = df['location'].str.strip(', ')
+        # Build salary string from min/max PKR
+        if '_sal_min' in df.columns and 'salary' not in df.columns:
+            df['salary'] = df.apply(
+                lambda r: f"PKR {int(r['_sal_min']):,} – {int(r['_sal_max']):,}"
+                if pd.notna(r['_sal_min']) and r['_sal_min'] != 0 else 'Competitive', axis=1
+            )
+        # Build experience string from numeric years
+        if '_exp_years' in df.columns and 'experience' not in df.columns:
+            def _fmt_exp(v):
+                try:
+                    v = float(v)
+                    return 'Fresher' if v == 0 else f"{int(v)}+ years"
+                except Exception:
+                    return str(v) if v else 'Not specified'
+            df['experience'] = df['_exp_years'].apply(_fmt_exp)
+        # Merge preferred_skills into required_skills if present
+        if 'preferred_skills' in df.columns and 'required_skills' in df.columns:
+            df['required_skills'] = df.apply(
+                lambda r: (str(r['required_skills']) + ';' + str(r['preferred_skills']))
+                          .strip(';').replace('nan;', '').replace(';nan', ''),
+                axis=1
+            )
+        # ── End remapping ──────────────────────────────────────────────────────
+
         # 1. Drop duplicates
         initial_count = len(df)
         df = df.drop_duplicates(subset=['title', 'company'], keep='first').copy()

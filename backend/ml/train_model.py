@@ -117,23 +117,23 @@ def evaluate_recommendations_top_k(model_artifacts, k: int = 5):
     personas = [
         {
             "role": "Machine Learning Engineer",
-            "skills": "Python, Machine Learning, Deep Learning, PyTorch, Scikit-learn, TensorFlow, SQL",
-            "target_category": "Artificial Intelligence"
+            "skills": "Python, Machine Learning, Deep Learning, Scikit-learn, TensorFlow, Statistics, Pandas",
+            "target_category": "Machine Learning Engineer"
         },
         {
-            "role": "Frontend Developer",
-            "skills": "React, JavaScript, TypeScript, Tailwind CSS, HTML5, CSS3, Vite, UI/UX Design",
-            "target_category": "Frontend Development"
-        },
-        {
-            "role": "DevOps Engineer",
-            "skills": "AWS, Docker, Kubernetes, Terraform, Linux, CI/CD, Python, Prometheus",
-            "target_category": "DevOps & Cloud"
+            "role": "Web Developer",
+            "skills": "HTML, CSS, JavaScript, React, Node.js, Git, REST APIs, SQL, Frontend Development",
+            "target_category": "Web Developer"
         },
         {
             "role": "Data Analyst",
-            "skills": "SQL, Python, Excel, PowerBI, Data Analysis, Statistics, Pandas",
-            "target_category": "Data Science"
+            "skills": "SQL, Python, Excel, Power BI, Tableau, Data Cleaning, Statistics, Pandas",
+            "target_category": "Data Analyst"
+        },
+        {
+            "role": "Cyber Security Analyst",
+            "skills": "SIEM, Firewalls, Python, Network Security, ISO 27001, Penetration Testing",
+            "target_category": "Cyber Security Analyst"
         }
     ]
 

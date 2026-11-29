@@ -5,14 +5,14 @@ from flask_jwt_extended import jwt_required, get_jwt
 from werkzeug.utils import secure_filename
 from ..models import db, User, Job, Recommendation, UserSkill
 import sys
-# Ensure parent directory is in path for dataset import
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')))
+# Ensure project root directory is in sys.path for dataset & ml imports
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from ml.train_model import train_and_save_model, evaluate_skill_extraction, evaluate_recommendations_top_k, MODEL_PATH
 from ml.data_preprocessing import normalize_skill
-try:
-    from dataset.import_csv import import_jobs_from_csv
-except ImportError:
-    from ...dataset.import_csv import import_jobs_from_csv
+from dataset.import_csv import import_jobs_from_csv
 import joblib
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/api/admin')
